@@ -22,6 +22,15 @@ TOPPINGS: (1) Vanilla glaze — whisk 150 g icing sugar, 3 tbsp milk, 1 tsp vani
 
 TIPS: Keep oil at 175 C (cooler = greasy, hotter = raw inside). Poke test: a dent springing back slowly means ready to fry. Fry 3-4 at a time so oil stays hot. Eat warm — they vanish faster than you can glaze them.`;
 
+// Gate guard: the sealed scorer only accepts 1-1000 UTF-8 characters.
+// Fail loudly here instead of shipping an entry the gate would score 0.
+if (ENTRY.length < 1 || ENTRY.length > 1000) {
+  throw new Error(`entry must be 1-1000 characters, got ${ENTRY.length}`);
+}
+if (!ENTRY.trim()) {
+  throw new Error("entry must not be only white space");
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, "entry.txt"), ENTRY, "utf8");
